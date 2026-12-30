@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEARLSHORE — Clínica Dental Estética en Lima, Perú</title>
+  <meta name="description" content="Odontología especializada diseñada para tu sonrisa en Miraflores, Lima. Escaneo digital 3D, trato cercano y resultados naturales." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='p' cx='38%25' cy='32%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='55%25' stop-color='%23F6F1EA'/%3E%3Cstop offset='100%25' stop-color='%23B39782'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23p)' stroke='%23FFFFFF' stroke-opacity='0.6'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display) + Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Local Vendor & Design System CSS -->
+  <link rel="stylesheet" href="./vendor/lenis.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <!-- Barra de Navegación Flotante Glassmorphism -->
+  <header class="site-header" id="site-header">
+    <nav class="floating-nav" id="floating-nav" aria-label="Navegación principal">
+      <a href="#hero" class="brand-wordmark" id="brand-logo">PEARLSHORE</a>
+
+      <ul class="nav-links">
+        <li><a href="#treatments" class="nav-link" data-section="treatments">Tratamientos</a></li>
+        <li><a href="#team" class="nav-link" data-section="team">Equipo</a></li>
+        <li><a href="#pricing" class="nav-link" data-section="pricing">Precios</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-nav-book" id="nav-book-btn" data-open-booking="Consulta General">
+          Reservar
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         SECCIÓN 1: HERO COSTERO A PANTALLA COMPLETA CON VIDEO 3D
+         ================================================================ -->
+    <section class="hero" id="hero" aria-label="Inicio">
+      <div class="hero-media-layer" id="hero-media-layer">
+        <video
+          class="hero-video"
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="./assets/images/hero-coastal-pearl.jpg"
+        >
+          <source src="./assets/videos/hero-ambient.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <!-- Brillo iridiscente costero sutil en Canvas -->
+      <canvas class="hero-ambient-canvas" id="hero-ambient-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <!-- Textos editoriales laterales -->
+        <div class="hero-top-meta">
+          <p class="hero-intro-copy js-hero-fade">
+            Odontología especializada pensada en tu sonrisa, con diagnóstico claro,
+            tecnología moderna y una experiencia más natural y tranquila.
+          </p>
+
+          <ul class="hero-pillars js-hero-fade" aria-label="Pilares clínicos">
+            <li>Escaneo Digital 3D</li>
+            <li>Planes Claros</li>
+            <li>Cuidado Delicado</li>
+            <li>Resultados Naturales</li>
+          </ul>
+        </div>
+
+        <!-- Escenario tipográfico central -->
+        <div class="hero-center-stage">
+          <h1 class="display-heading hero-title" id="hero-headline">
+            <span class="line-wrap"><span class="line-inner">Sonrisas Radiantes</span></span>
+            <span class="line-wrap"><span class="line-inner">Empiezan Con</span></span>
+            <span class="line-wrap"><span class="line-inner">Cuidado Experto</span></span>
+          </h1>
+
+          <span class="eyebrow hero-sub-eyebrow js-hero-fade">
+            Tu confianza comienza aquí
+          </span>
+
+          <button
+            type="button"
+            class="btn-hero-pill js-hero-fade"
+            id="hero-cta-btn"
+            data-open-booking="Primera Consulta"
+          >
+            Agendar una Cita
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue js-hero-fade" aria-hidden="true">
+        <span>Desliza</span>
+        <span class="hero-scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN 2: NUESTROS TRATAMIENTOS — CARRUSEL HORIZONTAL ANCLADO
+         ================================================================ -->
+    <section class="treatments-section" id="treatments" aria-labelledby="treatments-heading">
+      <div class="treatments-pin-stage" id="treatments-pin-stage">
+        <div class="treatments-header">
+          <div class="treatments-header-left">
+            <span class="eyebrow">Nuestros Tratamientos</span>
+            <h2 class="display-heading treatments-title" id="treatments-heading">
+              Cuidado Diseñado<br />Para Tu Sonrisa
+            </h2>
+          </div>
+
+          <div class="treatments-counter-wrap" aria-live="polite">
+            <div class="treatments-counter" id="treatments-counter">
+              <span class="current" id="counter-current">01</span><span class="total"> / 04</span>
+            </div>
+            <span class="treatments-divider" aria-hidden="true"></span>
+            <span class="treatments-explore-hint">Desliza para Explorar</span>
+          </div>
+        </div>
+
+        <div class="treatments-viewport">
+          <div class="treatments-track" id="treatments-track">
+
+            <!-- Tarjeta 01: Implantes Dentales -->
+            <article class="treatment-card" data-index="0">
+              <div class="treatment-card-media">
+                <img
+                  src="./assets/images/treatment-implants.jpg"
+                  alt="Implante dental de porcelana sobre pedestal de piedra travertino frente al mar"
+                  loading="eager"
+                />
+              </div>
+              <div class="treatment-card-scrim" aria-hidden="true"></div>
+              <div class="treatment-card-top">
+                <span class="category-badge">Rehabilitación</span>
+                <span class="card-index-label">01</span>
+              </div>
+              <div class="treatment-card-bottom">
+                <h3 class="treatment-card-title">Implantes Dentales</h3>
+                <p class="treatment-card-desc">
+                  Reemplazo dental definitivo que se ve, se siente y funciona exactamente como tus dientes naturales.
+                </p>
+                <button
+                  type="button"
+                  class="card-cta-link"
+                  data-open-booking="Implantes Dentales"
+                >
+                  Agendar Evaluación <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 02: Blanqueamiento Dental -->
+            <article class="treatment-card" data-index="1">
+              <div class="treatment-card-media">
+                <img
+                  src="./assets/images/treatment-whitening.jpg"
+                  alt="Diente perlado dentro de una concha de cristal iridiscente frente al océano"
+                  loading="eager"
+                />
+              </div>
+              <div class="treatment-card-scrim" aria-hidden="true"></div>
+              <div class="treatment-card-top">
+                <span class="category-badge">Estética</span>
+                <span class="card-index-label">02</span>
+              </div>
+              <div class="treatment-card-bottom">
+                <h3 class="treatment-card-title">Blanqueamiento Dental</h3>
+                <p class="treatment-card-desc">
+                  Tratamiento suave y seguro para el esmalte que elimina manchas y devuelve una luminosidad natural.
+                </p>
+                <button
+                  type="button"
+                  class="card-cta-link"
+                  data-open-booking="Blanqueamiento Dental"
+                >
+                  Agendar Evaluación <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 03: Carillas de Porcelana -->
+            <article class="treatment-card" data-index="2">
+              <div class="treatment-card-media">
+                <img
+                  src="./assets/images/treatment-veneers.jpg"
+                  alt="Carillas ultrafinas de porcelana sobre piedra travertino con luz natural costera"
+                  loading="eager"
+                />
+              </div>
+              <div class="treatment-card-scrim" aria-hidden="true"></div>
+              <div class="treatment-card-top">
+                <span class="category-badge">Armonización</span>
+                <span class="card-index-label">03</span>
+              </div>
+              <div class="treatment-card-bottom">
+                <h3 class="treatment-card-title">Carillas de Porcelana</h3>
+                <p class="treatment-card-desc">
+                  Láminas cerámicas ultrafinas diseñadas a medida para lograr simetría equilibrada y tono natural.
+                </p>
+                <button
+                  type="button"
+                  class="card-cta-link"
+                  data-open-booking="Carillas de Porcelana"
+                >
+                  Agendar Evaluación <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Tarjeta 04: Alineadores Transparentes -->
+            <article class="treatment-card" data-index="3">
+              <div class="treatment-card-media">
+                <img
+                  src="./assets/images/treatment-aligners.jpg"
+                  alt="Alineadores dentales transparentes sobre lino natural y piedra travertino"
+                  loading="eager"
+                />
+              </div>
+              <div class="treatment-card-scrim" aria-hidden="true"></div>
+              <div class="treatment-card-top">
+                <span class="category-badge">Ortodoncia</span>
+                <span class="card-index-label">04</span>
+              </div>
+              <div class="treatment-card-bottom">
+                <h3 class="treatment-card-title">Alineadores Transparentes</h3>
+                <p class="treatment-card-desc">
+                  Ortodoncia discreta y removible, diseñada con precisión digital para adaptarse a tu ritmo de vida.
+                </p>
+                <button
+                  type="button"
+                  class="card-cta-link"
+                  data-open-booking="Alineadores Transparentes"
+                >
+                  Agendar Evaluación <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Controles e indicadores de paginación -->
+        <div class="treatments-controls" aria-label="Navegación de tratamientos">
+          <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Tratamiento anterior">
+            &larr;
+          </button>
+
+          <div class="pagination-dots" id="pagination-dots" role="tablist">
+            <button type="button" class="pagination-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Diapositiva 1: Implantes Dentales"></button>
+            <button type="button" class="pagination-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Diapositiva 2: Blanqueamiento Dental"></button>
+            <button type="button" class="pagination-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Diapositiva 3: Carillas de Porcelana"></button>
+            <button type="button" class="pagination-dot" data-slide="3" role="tab" aria-selected="false" aria-label="Diapositiva 4: Alineadores Transparentes"></button>
+          </div>
+
+          <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Siguiente tratamiento">
+            &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN 3: CONOCE AL EQUIPO — RETRATO + TARJETAS GLASS 2x2
+         ================================================================ -->
+    <section class="team-section" id="team" aria-labelledby="team-heading">
+      <div class="team-bg-media" id="team-bg-media">
+        <img
+          src="./assets/images/team-portrait.jpg"
+          alt="Equipo de odontólogos especialistas de Pearlshore en nuestra clínica en Miraflores"
+        />
+      </div>
+
+      <div class="team-scrim" aria-hidden="true"></div>
+
+      <div class="team-container">
+        <div class="team-content">
+          <span class="eyebrow js-team-reveal">Conoce al Equipo</span>
+          <h2 class="display-heading team-title js-team-reveal" id="team-heading">
+            Cuidado Experto<br />Con Calidez<br />Humana
+          </h2>
+          <p class="team-intro js-team-reveal">
+            Un equipo dedicado de odontólogos enfocados en sonrisas más sanas y
+            luminosas, brindándote calma y confianza en cada visita.
+          </p>
+
+          <ul class="team-bullets js-team-reveal">
+            <li>Especialistas con amplia trayectoria</li>
+            <li>Planificación personalizada</li>
+            <li>Experiencia sin estrés ni apuros</li>
+            <li>Tecnología odontológica de vanguardia</li>
+          </ul>
+
+          <div class="team-roles-grid">
+            <div class="role-glass-card js-role-card">
+              <h3>Director Clínico</h3>
+              <p>Odontólogo principal y líder en diseño de sonrisa</p>
+            </div>
+            <div class="role-glass-card js-role-card">
+              <h3>Especialista en Estética</h3>
+              <p>Blanqueamiento, carillas y armonía dental</p>
+            </div>
+            <div class="role-glass-card js-role-card">
+              <h3>Implantólogo y Rehabilitador</h3>
+              <p>Implantes guiados y rehabilitación integral</p>
+            </div>
+            <div class="role-glass-card js-role-card">
+              <h3>Coordinación de Pacientes</h3>
+              <p>Acompañamiento, planes y seguimiento de citas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN 4: PRECIOS TRANSPARENTES Y PLANES DE CUIDADO (PERÚ)
+         ================================================================ -->
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="pricing-container">
+        <div class="pricing-header">
+          <div>
+            <span class="eyebrow">Cuidado Transparente</span>
+            <h2 class="display-heading pricing-title" id="pricing-heading">
+              Planes Claros,<br />Sin Sorpresas
+            </h2>
+          </div>
+          <p class="pricing-subtitle">
+            Cada atención inicia con un escaneo digital 3D y un presupuesto por
+            escrito en soles, para que conozcas tus opciones desde el primer día.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Plan 1 -->
+          <article class="pricing-card js-pricing-card">
+            <div>
+              <span class="pricing-card-tag">Prevención</span>
+              <h3>Evaluación Esencial y Escaneo 3D</h3>
+              <div class="pricing-price">
+                <span class="pricing-amount">S/ 220</span>
+                <span class="pricing-unit">/ primera consulta</span>
+              </div>
+              <ul class="pricing-list">
+                <li>Escaneo intraoral digital 3D completo</li>
+                <li>Diagnóstico integral de dientes y encías</li>
+                <li>Profilaxis ultrasónica delicada</li>
+                <li>Hoja de ruta personalizada</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-pricing" data-open-booking="Evaluación Esencial y Escaneo 3D">
+              Reservar Consulta
+            </button>
+          </article>
+
+          <!-- Plan 2 (Destacado) -->
+          <article class="pricing-card is-featured js-pricing-card">
+            <div>
+              <span class="pricing-card-tag">Más Solicitado</span>
+              <h3>Diseño de Sonrisa Estético</h3>
+              <div class="pricing-price">
+                <span class="pricing-amount">S/ 1,450</span>
+                <span class="pricing-unit">/ blanqueamiento y simulación 3D</span>
+              </div>
+              <ul class="pricing-list">
+                <li>Blanqueamiento clínico seguro para el esmalte</li>
+                <li>Simulación digital de tono y simetría</li>
+                <li>Férulas de mantenimiento a medida</li>
+                <li>Protección desensibilizante post-tratamiento</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-pricing" data-open-booking="Diseño de Sonrisa Estético">
+              Agendar Evaluación Estética
+            </button>
+          </article>
+
+          <!-- Plan 3 -->
+          <article class="pricing-card js-pricing-card">
+            <div>
+              <span class="pricing-card-tag">Rehabilitación y Ortodoncia</span>
+              <h3>Implantes y Alineadores</h3>
+              <div class="pricing-price">
+                <span class="pricing-amount">S/ 390</span>
+                <span class="pricing-unit">/ mes · cuotas sin intereses</span>
+              </div>
+              <ul class="pricing-list">
+                <li>Planificación guiada por tomografía 3D</li>
+                <li>Simulación digital de alineadores transparentes</li>
+                <li>Coordinación dedicada de tu tratamiento</li>
+                <li>Cuotas flexibles con tarjetas de crédito en Perú</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-pricing" data-open-booking="Plan de Implantes y Alineadores">
+              Consultar Financiamiento
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de Página Editorial -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="brand-wordmark">PEARLSHORE</a>
+          <p>
+            Un refugio costero en Miraflores dedicado a la odontología estética y
+            rehabilitadora, diseñado para una experiencia serena y natural.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tratamientos</h4>
+          <ul>
+            <li><a href="#treatments">Implantes Dentales</a></li>
+            <li><a href="#treatments">Blanqueamiento Dental</a></li>
+            <li><a href="#treatments">Carillas de Porcelana</a></li>
+            <li><a href="#treatments">Alineadores Transparentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clínica</h4>
+          <ul>
+            <li><a href="#team">Nuestro Equipo</a></li>
+            <li><a href="#pricing">Precios Transparentes</a></li>
+            <li><a href="#hero" data-open-booking="Consulta General">Agendar Cita</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sede Lima, Perú</h4>
+          <ul>
+            <li>Malecón Cisneros 410, Piso 2, Miraflores, Lima</li>
+            <li>Lun – Sáb · 9:00 a. m. – 7:00 p. m.</li>
+            <li>+51 1 709 4210 · citas@pearlshore.pe</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 PEARLSHORE Clínica Dental. Todos los derechos reservados.</span>
+        <span>By Ludwing Digital</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Interactivo de Reserva (Glassmorphism) -->
+  <div class="modal-backdrop" id="booking-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" aria-hidden="true">
+    <div class="booking-modal">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar ventana de reserva">&times;</button>
+
+      <div id="booking-form-view">
+        <span class="eyebrow">Atención Privada · Miraflores, Lima</span>
+        <h2 id="booking-modal-title">Agenda Tu Cita</h2>
+        <p class="modal-lead">
+          Elige el tratamiento de tu interés y nuestra coordinadora de pacientes confirmará tu horario.
+        </p>
+
+        <form class="booking-form" id="booking-form">
+          <div class="form-field">
+            <label for="booking-treatment">Tratamiento de interés</label>
+            <select id="booking-treatment" name="treatment" required>
+              <option value="Primera Consulta">Primera Consulta</option>
+              <option value="Consulta General">Consulta General</option>
+              <option value="Implantes Dentales">Implantes Dentales</option>
+              <option value="Blanqueamiento Dental">Blanqueamiento Dental</option>
+              <option value="Carillas de Porcelana">Carillas de Porcelana</option>
+              <option value="Alineadores Transparentes">Alineadores Transparentes</option>
+              <option value="Evaluación Esencial y Escaneo 3D">Evaluación Esencial y Escaneo 3D (S/ 220)</option>
+              <option value="Diseño de Sonrisa Estético">Diseño de Sonrisa Estético (S/ 1,450)</option>
+              <option value="Plan de Implantes y Alineadores">Plan de Implantes y Alineadores (S/ 390/mes)</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="booking-name">Nombre y Apellido</label>
+              <input type="text" id="booking-name" name="name" placeholder="Camila Mendoza" required />
+            </div>
+            <div class="form-field">
+              <label for="booking-email">Correo Electrónico</label>
+              <input type="email" id="booking-email" name="email" placeholder="camila@ejemplo.pe" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="booking-date">Fecha preferida</label>
+              <input type="date" id="booking-date" name="date" required />
+            </div>
+            <div class="form-field">
+              <label for="booking-time">Horario preferido</label>
+              <select id="booking-time" name="time">
+                <option value="Mañana (9:00 a. m. – 12:30 p. m.)">Mañana (9:00 a. m. – 12:30 p. m.)</option>
+                <option value="Mediodía (12:30 p. m. – 3:30 p. m.)">Mediodía (12:30 p. m. – 3:30 p. m.)</option>
+                <option value="Tarde (3:30 p. m. – 7:00 p. m.)">Tarde (3:30 p. m. – 7:00 p. m.)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-booking" id="submit-booking-btn">
+            Confirmar Solicitud de Cita
+          </button>
+        </form>
+      </div>
+
+      <div class="booking-success" id="booking-success-view">
+        <div class="booking-success-icon" aria-hidden="true">&#10003;</div>
+        <span class="eyebrow">Solicitud Recibida</span>
+        <h2 style="margin-top: 8px; margin-bottom: 12px;">Te Esperamos En Pearlshore</h2>
+        <p class="modal-lead" id="booking-confirm-copy" style="margin-bottom: 24px;">
+          Nuestra coordinadora de pacientes confirmará tu cita en breve.
+        </p>
+        <button type="button" class="btn-submit-booking" id="booking-done-btn" style="width: 100%;">
+          Volver a Pearlshore
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Vendor Scripts: Lenis + GSAP 3 + ScrollTrigger -->
+  <script src="./vendor/lenis.min.js"></script>
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
